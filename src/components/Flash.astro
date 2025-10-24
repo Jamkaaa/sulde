@@ -1,0 +1,28 @@
+---
+interface Props {
+  errors?: string[];
+  success?: string[];
+}
+
+const { errors = [], success = [] } = Astro.props;
+---
+
+{errors.length > 0 && (
+  <div class="alert alert-danger small">
+    <ul class="mb-0">
+      {errors.map((error) => (
+        <li>{error}</li>
+      ))}
+    </ul>
+  </div>
+)}
+
+{success.length > 0 && (
+  <div class="alert alert-success small">
+    <ul class="mb-0">
+      {success.map((message) => (
+        <li>{message}</li>
+      ))}
+    </ul>
+  </div>
+)}

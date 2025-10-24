@@ -1,0 +1,68 @@
+---
+interface Props {
+  username: string;
+  postCount: number;
+  followerCount: number;
+  followingCount: number;
+  currentPage: 'posts' | 'followers' | 'following';
+  isFollowing?: boolean;
+  isOwnProfile?: boolean;
+}
+
+const { 
+  username, 
+  postCount, 
+  followerCount, 
+  followingCount, 
+  currentPage,
+  isFollowing = false,
+  isOwnProfile = false
+} = Astro.props;
+---
+
+<h2>
+  <img
+    class="avatar-small"
+    src="https://gravatar.com/avatar/b9408a09298632b5151200f3449434ef?s=128"
+  />
+  {username}
+  
+  {!isOwnProfile && (
+    <>
+      {isFollowing ? (
+        <span class="ml-2 d-inline">
+          <a href="/profile/username" class="btn btn-danger btn-sm">
+            Unfollow <i class="fas fa-user-times"></i>
+          </a>
+        </span>
+      ) : (
+        <span class="ml-2 d-inline">
+          <a href="/profile/username" class="btn btn-primary btn-sm">
+            Follow <i class="fas fa-user-plus"></i>
+          </a>
+        </span>
+      )}
+    </>
+  )}
+</h2>
+
+<div class="profile-nav nav nav-tabs pt-2 mb-4">
+  <a
+    href={`/profile/${username}`}
+    class={`profile-nav-link nav-item nav-link ${currentPage === 'posts' ? 'active' : ''}`}
+  >
+    Posts: {postCount}
+  </a>
+  <a
+    href={`/profile/${username}/followers`}
+    class={`profile-nav-link nav-item nav-link ${currentPage === 'followers' ? 'active' : ''}`}
+  >
+    Followers: {followerCount}
+  </a>
+  <a
+    href={`/profile/${username}/following`}
+    class={`profile-nav-link nav-item nav-link ${currentPage === 'following' ? 'active' : ''}`}
+  >
+    Following: {followingCount}
+  </a>
+</div>

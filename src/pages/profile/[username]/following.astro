@@ -1,0 +1,35 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProfileHeader from '../../../components/ProfileHeader.astro';
+
+const { username } = Astro.params;
+---
+
+<Layout title="Following - OurApp">
+  <div class="container py-md-5 container--narrow">
+    <ProfileHeader 
+      username={username}
+      postCount={5}
+      followerCount={10}
+      followingCount={15}
+      currentPage="following"
+    />
+
+    <div class="list-group">
+      <a href="/profile/user3" class="list-group-item list-group-item-action">
+        <img
+          class="avatar-tiny"
+          src="https://gravatar.com/avatar/b9408a09298632b5151200f3449434ef?s=128"
+        />
+        user3
+      </a>
+      <a href="/profile/user4" class="list-group-item list-group-item-action">
+        <img
+          class="avatar-tiny"
+          src="https://gravatar.com/avatar/b9408a09298632b5151200f3449434ef?s=128"
+        />
+        user4
+      </a>
+    </div>
+  </div>
+</Layout>
